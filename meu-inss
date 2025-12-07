@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu INSS Consulta - Verifique seus Benefícios</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #3d5467 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .content-section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #ffffff;
+            border-bottom: 3px solid #4a90e2;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            color: #e8f4ff;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .info-box {
+            background: rgba(74, 144, 226, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4a90e2;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: rgba(231, 76, 60, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: rgba(46, 204, 113, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2ecc71;
+            margin: 20px 0;
+        }
+
+        .steps {
+            counter-reset: step-counter;
+        }
+
+        .step {
+            counter-increment: step-counter;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 70px;
+        }
+
+        .step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #4a90e2;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: scale(1.02);
+            border-color: #4a90e2;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #4a90e2;
+        }
+
+        .highlight {
+            background: rgba(74, 144, 226, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .documento-necessario {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 3px solid #4a90e2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(74, 144, 226, 0.3);
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            opacity: 0.8;
+        }
+
+        .destaque-numero {
+            font-size: 1.3em;
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .step {
+                padding-left: 60px;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏛️ Meu INSS Consulta</h1>
+            <p class="subtitle">Todas as informações para verificar seus benefícios, perícias e histórico pelo CPF</p>
+        </header>
+
+        <div class="content-section">
+            <h2>O que é o Meu INSS?</h2>
+            <p>O <span class="highlight">Meu INSS</span> é o aplicativo e portal oficial da Previdência Social brasileira que permite aos cidadãos acessarem diversos serviços relacionados aos seus benefícios previdenciários de forma totalmente gratuita.</p>
+            
+            <p>Com o Meu INSS, você tem acesso completo aos seus dados previdenciários usando apenas seu <strong>CPF e senha do gov.br</strong>, sem precisar ir até uma agência física.</p>
+
+            <div class="success-box">
+                <strong>✅ Serviço 100% Gratuito</strong><br>
+                Todos os serviços do INSS são gratuitos. Desconfie de qualquer pessoa ou site que cobre para realizar consultas ou solicitar benefícios.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Como Acessar o Meu INSS - Passo a Passo Completo</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <h3>Crie sua Conta no gov.br</h3>
+                    <p><strong>Se você ainda não tem conta:</strong></p>
+                    <ul>
+                        <li>Acesse o site: <span class="highlight">acesso.gov.br</span></li>
+                        <li>Clique em "Criar conta gov.br"</li>
+                        <li>Informe seu CPF e siga as instruções</li>
+                        <li>Valide seus dados por meio de: banco credenciado, reconhecimento facial pelo celular, ou certificado digital</li>
+                    </ul>
+                    <p><strong>Importante:</strong> Quanto maior o nível de segurança da sua conta (Bronze, Prata ou Ouro), mais serviços você terá acesso.</p>
+                </div>
+
+                <div class="step">
+                    <h3>Baixe o Aplicativo ou Acesse o Site</h3>
+                    <p><strong>Pelo Celular (Recomendado):</strong></p>
+                    <ul>
+                        <li>📱 Android: Acesse a Google Play Store e busque por "Meu INSS"</li>
+                        <li>🍎 iOS: Acesse a App Store e busque por "Meu INSS"</li>
+                        <li>Verifique se o desenvolvedor é "Dataprev"</li>
+                    </ul>
+                    <p><strong>Pelo Computador:</strong></p>
+                    <ul>
+                        <li>💻 Acesse: <span class="highlight">meu.inss.gov.br</span></li>
+                        <li>Use qualquer navegador atualizado (Chrome, Firefox, Edge, Safari)</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h3>Faça Login com seus Dados</h3>
+                    <p>Na tela inicial do aplicativo ou site:</p>
+                    <ul>
+                        <li>Digite seu <strong>CPF</strong></li>
+                        <li>Digite sua <strong>senha do gov.br</strong></li>
+                        <li>Clique em "Entrar"</li>
+                    </ul>
+                    <p><strong>Esqueceu a senha?</strong> Clique em "Esqueci minha senha" e siga as instruções para recuperação.</p>
+                </div>
+
+                <div class="step">
+                    <h3>Navegue pelo Menu de Serviços</h3>
+                    <p>Após fazer login, você verá o menu principal com várias opções:</p>
+                    <ul>
+                        <li>Use a barra de busca para encontrar serviços específicos</li>
+                        <li>Navegue pelas categorias: Benefícios, Perícias, Agendamentos, etc.</li>
+                        <li>Clique no serviço desejado para acessar suas informações</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continuação do conteúdo omitida por questão de espaço - o código completo está no artifact -->
